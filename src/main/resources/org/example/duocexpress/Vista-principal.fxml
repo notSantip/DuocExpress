@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="660.0" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="org.example.duocexpress.HelloController">
+  <padding>
+    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+  </padding>
+   <HBox alignment="BOTTOM_CENTER" prefHeight="25.0" prefWidth="558.0">
+      <children>
+         <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="DuocExpress - Servicio de reparto y envío">
+            <font>
+               <Font size="18.0" />
+            </font>
+         </Label>
+      </children>
+   </HBox>
+
+  <Label fx:id="welcomeText" />
+   <TableView fx:id="tabla" prefWidth="627.0">
+      <columns>
+         <TableColumn fx:id="colId" prefWidth="45" text="ID" />
+         <TableColumn fx:id="colTipoEnvio" prefWidth="145" text="Tipo de envío" />
+         <TableColumn fx:id="colCodigo" prefWidth="135" text="Código" />
+         <TableColumn fx:id="colPeso" prefWidth="135" text="Peso (KG)" />
+         <TableColumn fx:id="colEstado" prefWidth="55" text="Estado" />
+         <TableColumn fx:id="colCosto" prefWidth="105" text="Costo total" />
+      </columns>
+   </TableView>
+   <HBox alignment="CENTER" prefHeight="25.0" prefWidth="416.0" spacing="8">
+      <children>
+         <Button fx:id="btnAgregar" onAction="#onAgregar" text="Agregar" />
+         <Button fx:id="btnEditar" onAction="#onEditar" text="Editar" />
+         <Button fx:id="btnEliminar" onAction="#onEliminar" text="Eliminar" />
+      </children>
+   </HBox>
+</VBox>

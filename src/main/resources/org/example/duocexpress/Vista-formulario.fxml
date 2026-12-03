@@ -89,7 +89,7 @@
             <Label fx:id="lblMensajeFormulario" alignment="TOP_LEFT" />
             <HBox alignment="BOTTOM_CENTER" spacing="8">
                <children>
-                  <Button fx:id="btnGuardar" defaultButton="true" onAction="#onGuardar" prefHeight="25.0" prefWidth="88.0" text="Guardar" />
+                  <Button fx:id="btnGuardar" defaultButton="true" onAction="#onGuardar" prefHeight="25.0" prefWidth="172.0" text="Guardar" />
                   <Button fx:id="btnCancelar" onAction="#onCancelar" prefHeight="25.0" prefWidth="88.0" text="Cancelar" />
                </children>
             </HBox>

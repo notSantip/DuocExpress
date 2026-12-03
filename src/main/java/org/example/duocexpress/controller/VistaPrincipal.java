@@ -57,11 +57,12 @@ public class VistaPrincipal {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/duocexpress/Vista-formulario.fxml"));
             Parent root = loader.load();
-
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
-            stage.setTitle("Registrar Nuevo Envio");
+            stage.setTitle("Registrar nuevo envio");
             stage.show();
+            VistaFormulario vistaFormulario = loader.getController();
+            vistaFormulario.btnGuardar.setText("Registrar envio");
 
         } catch (IOException e){
             e.printStackTrace();
@@ -85,6 +86,7 @@ public class VistaPrincipal {
                 stage.show();
                 VistaFormulario vistaFormulario = loader.getController();
                 vistaFormulario.edicion(envioSeleccinoado);
+                vistaFormulario.btnGuardar.setText("Guardar cambios");
 
             }
         } catch (IOException e){

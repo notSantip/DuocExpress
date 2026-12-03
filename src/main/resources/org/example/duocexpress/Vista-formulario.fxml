@@ -12,8 +12,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.duocexpress.controller.VistaFormulario">
    <children>
       <Label alignment="BOTTOM_LEFT" style="-fx-font-size: 18px; -fx-font-weight: bold;" text=" Gestionador de envíos - DuocExpress" />
       <HBox prefHeight="370.0" prefWidth="449.0">
@@ -28,9 +27,7 @@
                      </columnConstraints>
                      <children>
                         <Label text=" Tipo de envío" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                        <Label text=" ID" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <TextField fx:id="txtId" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cbTipo" maxWidth="Infinity" onAction="#onTipo" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                         <Label text=" Código" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                         <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                         <Label text=" Peso (KG)" GridPane.columnIndex="0" GridPane.rowIndex="3" />
@@ -39,8 +36,14 @@
                         <ComboBox fx:id="cbEstado" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                         <Label text=" Costo base" GridPane.rowIndex="5" />
                         <TextField fx:id="txtCostoBase" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <Label text=" Largo" GridPane.rowIndex="6" />
+                        <Label text=" Ancho" GridPane.rowIndex="7" />
+                        <TextField fx:id="txtLargo" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        <TextField fx:id="txtAncho" GridPane.columnIndex="1" GridPane.rowIndex="7" />
                      </children>
                      <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
                         <RowConstraints />
                         <RowConstraints />
                         <RowConstraints />
@@ -83,9 +86,10 @@
       <Separator />
       <VBox alignment="CENTER" prefHeight="157.0" prefWidth="600.0">
          <children>
+            <Label fx:id="lblMensajeFormulario" alignment="TOP_LEFT" />
             <HBox alignment="BOTTOM_CENTER" spacing="8">
                <children>
-                  <Button fx:id="btnRegistrar" defaultButton="true" onAction="#onRegistrar" prefHeight="25.0" prefWidth="88.0" text="Registrar" />
+                  <Button fx:id="btnGuardar" defaultButton="true" onAction="#onGuardar" prefHeight="25.0" prefWidth="88.0" text="Guardar" />
                   <Button fx:id="btnCancelar" onAction="#onCancelar" prefHeight="25.0" prefWidth="88.0" text="Cancelar" />
                </children>
             </HBox>

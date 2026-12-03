@@ -18,6 +18,7 @@ public class EnvioDAOImpl implements EnvioDAO {
         String sql = """
                     SELECT id, id_tipo, costo_base, peso, largo, ancho, codigo, estado,
                     nivel_prioridad, retiro_en_tienda, costo_por_kg, requiere_maquina
+                    FROM envio
                 """;
 
         List<Envio> lista = new ArrayList<>();
@@ -55,7 +56,7 @@ public class EnvioDAOImpl implements EnvioDAO {
                             codigo,
                             estado,
                             rs.getInt("costo_por_kg"),
-                            rs.getBoolean("requiere_maquinaria")
+                            rs.getBoolean("requiere_maquina")
                     );
                 }
                 envio.setId(id);

@@ -1,5 +1,5 @@
 DROP DATABASE IF EXISTS duoc_express;
-CREATE DATABASE duoc_express CHARACTER SET utfmb4 COLLATE utf8mb4_spanish_ci;
+CREATE DATABASE duoc_express CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE duoc_express;
 
 CREATE TABLE tipo_envio (
@@ -25,13 +25,13 @@ CREATE TABLE envio (
     requiere_maquina BOOLEAN NULL,
     CONSTRAINT pk_envio PRIMARY KEY (id),
     CONSTRAINT fk_envio_tipo FOREIGN KEY (id_tipo) REFERENCES tipo_envio (id_tipo),
-    CONSTRAINT ck_envio_costo_base CHECK (costo_base > 2499)
+    CONSTRAINT ck_envio_costo_base CHECK (costo_base > 2499),
     CONSTRAINT ck_envio_peso CHECK(peso > 0),
     CONSTRAINT ck_envio_largo CHECK(largo > 0),
     CONSTRAINT ck_envio_ancho CHECK(ancho > 0),
     CONSTRAINT ck_envio_nivel_prioridad CHECK(nivel_prioridad BETWEEN 0 AND 10),
     CONSTRAINT ck_envio_costo_por_kg CHECK(costo_por_kg > 0)
-),
+);
 
-INSERT INTO tipo_maquina(id_tipo, descripcion) VALUES (1, 'Liviano')
-INSERT INTO tipo_maquina(id_tipo, descripcion) VALUES (2, 'Pesado')
+INSERT INTO tipo_envio(id_tipo, descripcion) VALUES (1, 'Liviano');
+INSERT INTO tipo_envio(id_tipo, descripcion) VALUES (2, 'Pesado');

@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="660.0" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="org.example.duocexpress.HelloController">
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="660.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.duocexpress.controller.VistaPrincipal">
   <padding>
     <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
   </padding>
@@ -33,9 +33,14 @@
          <TableColumn fx:id="colEstado" prefWidth="55" text="Estado" />
          <TableColumn fx:id="colCosto" prefWidth="105" text="Costo total" />
       </columns>
+      <columnResizePolicy>
+         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+      </columnResizePolicy>
    </TableView>
+   <Label fx:id="lblMensajePrincipal" />
    <HBox alignment="CENTER" prefHeight="25.0" prefWidth="416.0" spacing="8">
       <children>
+         <Button fx:id="btnLimpiarSeleccion" mnemonicParsing="false" onAction="#onLimpiarSeleccion" text="Limpiar Seleccion" />
          <Button fx:id="btnAgregar" onAction="#onAgregar" text="Agregar" />
          <Button fx:id="btnEditar" onAction="#onEditar" text="Editar" />
          <Button fx:id="btnEliminar" onAction="#onEliminar" text="Eliminar" />

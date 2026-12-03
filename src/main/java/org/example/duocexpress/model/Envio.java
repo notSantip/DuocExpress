@@ -17,6 +17,8 @@ public abstract class Envio {
     public Envio() {
     }
 
+    public abstract String getTipoEnvio();
+
     public int getId() {
         return id;
     }
@@ -73,5 +75,9 @@ public abstract class Envio {
         this.estado = estado;
     }
 
-    public abstract int calcularCostoTotal(int costoBase);
+    public abstract int calcularCostoTotal();
+
+    public int getCostoTotal() {
+        return calcularCostoTotal();
+    }
 }

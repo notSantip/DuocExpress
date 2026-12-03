@@ -1,6 +1,7 @@
 package org.example.duocexpress.model;
 
 public class Liviano extends Envio implements RetirableEnTienda{
+    private static final String TIPO = "Liviano";
     private int nivelPrioridad;
     private boolean retiroEnTienda;
 
@@ -32,8 +33,17 @@ public class Liviano extends Envio implements RetirableEnTienda{
     }
 
     @Override
-    public int calcularCostoTotal(int costoBase) {
-        int costoTotal = (int) (costoBase + getPeso() * 250);
-        return costoTotal;
+    public int calcularCostoTotal() {
+        if (isRetiroEnTienda()){
+            return 0;
+        } else {
+            int costoTotal = (int) (getCostoBase() + getPeso() * 250);
+            return costoTotal;
+        }
+    }
+
+    @Override
+    public String getTipoEnvio(){
+        return "Liviano";
     }
 }

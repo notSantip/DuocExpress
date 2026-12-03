@@ -1,6 +1,7 @@
 package org.example.duocexpress.model;
 
 public class Pesado extends Envio{
+    private static final String TIPO = "Pesado";
     private int costoPorKg;
     private boolean requiereMaquina;
 
@@ -30,8 +31,13 @@ public class Pesado extends Envio{
     }
 
     @Override
-    public int calcularCostoTotal(int costoBase) {
-        int costoTotal = (int) (costoBase + (getPeso() * costoPorKg));
+    public String getTipoEnvio(){
+        return "Pesado";
+    }
+
+    @Override
+    public int calcularCostoTotal() {
+        int costoTotal = (int) (getCostoBase() + getPeso() * costoPorKg);
         return costoTotal;
     }
 

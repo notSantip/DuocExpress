@@ -107,9 +107,4 @@ public class VistaPrincipal {
             cargarDatos();
         }
     }
-
-    @FXML
-    private void onLimpiarSeleccion(){
-        tabla.getSelectionModel().select(null);
-    }
 }

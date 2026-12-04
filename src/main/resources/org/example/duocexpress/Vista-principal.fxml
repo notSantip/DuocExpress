@@ -40,7 +40,6 @@
    <Label fx:id="lblMensajePrincipal" />
    <HBox alignment="CENTER" prefHeight="25.0" prefWidth="416.0" spacing="8">
       <children>
-         <Button fx:id="btnLimpiarSeleccion" mnemonicParsing="false" onAction="#onLimpiarSeleccion" text="Limpiar Seleccion" />
          <Button fx:id="btnAgregar" onAction="#onAgregar" text="Agregar" />
          <Button fx:id="btnEditar" onAction="#onEditar" text="Editar" />
          <Button fx:id="btnEliminar" onAction="#onEliminar" text="Eliminar" />

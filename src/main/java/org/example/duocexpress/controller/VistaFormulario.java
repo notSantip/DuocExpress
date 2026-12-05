@@ -71,11 +71,19 @@ public class VistaFormulario {
             chkRetirableEnTienda.setDisable(false);
             txtCostoPorKg.setDisable(true);
             chkRequiereMaquina.setDisable(true);
+            txtNivelPrioridad.setText(null);
+            chkRetirableEnTienda.setSelected(false);
+            txtCostoPorKg.setText(null);
+            chkRequiereMaquina.setSelected(false);
         } else if(cbTipo.getValue().compareToIgnoreCase("Pesado") == 0){
             txtCostoPorKg.setDisable(false);
             chkRequiereMaquina.setDisable(false);
             txtNivelPrioridad.setDisable(true);
             chkRetirableEnTienda.setDisable(true);
+            txtNivelPrioridad.setText(null);
+            chkRetirableEnTienda.setSelected(false);
+            txtCostoPorKg.setText(null);
+            chkRequiereMaquina.setSelected(false);
         }
     }
 
@@ -94,10 +102,18 @@ public class VistaFormulario {
             throw new IllegalArgumentException();
         }
         double peso = leerDecimal(txtPeso.getText(), "Error: El peso debe ser un numero mayor que cero");
-        if (peso <= 0) {
-            mostrarError("Error: El peso debe ser mayor que cero");
-            throw new IllegalArgumentException();
+        if (cbTipo.getValue().compareToIgnoreCase("Liviano") == 0){
+            if (peso <= 0 || peso > 15){
+                mostrarError("Error: El peso debe ser mayor que 0 y menor que 15 kg");
+                throw new IllegalArgumentException();
+            }
+        }else if (cbTipo.getValue().compareToIgnoreCase("Pesado") == 0){
+            if (peso < 15){
+                mostrarError("Error: El peso debe ser mayor que 15 kg");
+                throw new IllegalArgumentException();
+            }
         }
+
         String estado = cbEstado.getValue();
         if (estado == null) {
             mostrarError("Error: Debe seleccionar un Estado valido");
